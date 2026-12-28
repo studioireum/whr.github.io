@@ -162,6 +162,9 @@ img{max-width:100%}
 .sec-eyebrow .n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:0;padding:0 6px}
 .sec-title{font-size:clamp(24px,3vw,32px);font-weight:850;letter-spacing:-.03em;line-height:1.22;margin:10px 0 6px}
 .sec-lead{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:760px}
+.sec-lead-short{color:#334155;font-weight:700;font-size:16px;margin-bottom:4px}
+.sec-lead-note{font-size:13.5px;margin-bottom:18px}
+.tracks-head + .axis{margin-top:22px}
 
 /* ── special ── */
 .special{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 32px 28px;box-shadow:var(--shadow);margin-top:30px;position:relative;overflow:hidden}
@@ -603,6 +606,10 @@ footer.site b{color:var(--muted);font-weight:750}
   .sec-eyebrow .n{min-width:3.4mm;height:3.4mm;border-radius:.9mm;font-size:4.9pt}
   .sec-title{font-size:9pt;margin:.4mm 0 .2mm}
   .sec-lead{font-size:5.1pt;margin-bottom:.5mm}
+  .sec-lead-short{font-size:5.7pt;margin-bottom:.15mm}
+  .sec-lead-note{font-size:4.8pt;margin-bottom:.5mm}
+  .tracks-head{break-after:avoid;page-break-after:avoid}
+  .tracks-head + .axis{margin-top:1.4mm}
   .top3-list{gap:.45mm}
   .t3{padding:.65mm 1.1mm;border-radius:1mm;gap:1.3mm;box-shadow:none;break-inside:avoid}
   .t3-rank{width:5.4mm}
@@ -978,9 +985,10 @@ footer.site b{color:var(--muted);font-weight:750}
 
   <!-- ══════════ TOP 3 ══════════ -->
   <section class="top3" id="top3" aria-labelledby="top3-title">
-    <div class="sec-eyebrow"><span class="n">TOP 3</span> 오늘의 시사점</div>
-    <h2 class="sec-title" id="top3-title">오늘의 TOP 3 시사점</h2>
-    <p class="sec-lead">12월 셋째~넷째 주 공식 발표·보도 가운데, 공간·콘텐츠·지역 실무자가 오늘 안에 공유할 가치가 큰 3건을 골라 실무자 한 줄 코멘트를 붙였습니다.</p>
+    <div class="sec-eyebrow"><span class="n">CORE 3</span> · 먼저 읽을 핵심 3건</div>
+    <h2 class="sec-title" id="top3-title">먼저 읽을 핵심 3건</h2>
+    <p class="sec-lead sec-lead-short">이번 주 공간·AI·지역 변화 중 가장 먼저 챙길 3가지</p>
+    <p class="sec-lead sec-lead-note">12월 셋째~넷째 주 공식 발표·보도 가운데, 공간·콘텐츠·지역 실무자가 오늘 안에 공유할 가치가 큰 3건을 골라 실무자 한 줄 코멘트를 붙였습니다.</p>
 
     <div class="top3-list">
       <article class="t3">
@@ -1030,6 +1038,13 @@ footer.site b{color:var(--muted);font-weight:750}
       </article>
     </div>
   </section>
+
+  <!-- ══════════ BY TOPIC · 4 TRACKS 총괄 헤더 ══════════ -->
+  <header class="sec tracks-head" id="tracks">
+    <div class="sec-eyebrow"><span class="n">BY TOPIC</span> · 4 TRACKS</div>
+    <h2 class="sec-title" id="tracks-title">분야별 주요 동향 · 4개 축 12건</h2>
+    <p class="sec-lead">위 핵심 3건과 별도로 모은 분야별 소식 12건</p>
+  </header>
 
   <!-- ══════════ AXIS 1 ══════════ -->
   <section class="axis" id="axis1" aria-labelledby="axis1-title">
@@ -1315,7 +1330,7 @@ footer.site b{color:var(--muted);font-weight:750}
 <footer class="sf no-print">
   <div class="sf-in">
     <div class="sf-top">
-      <div class="sf-brand"><b>원혜령</b>공간 · 정책 · 인문을 기록하고 잇는 원혜령의 아카이브</div>
+      <div class="sf-brand"><b>원혜령</b>공간 · 정책 · 인문을 기록하고 잇는 아카이브</div>
       <nav class="sf-links" aria-label="바로가기">
         <a href="mailto:whr0216@gmail.com">whr0216@gmail.com</a>
         <a href="https://onpamedia.com/" target="_blank" rel="noopener noreferrer">온파뉴스 ↗</a>
