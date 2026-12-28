@@ -16,7 +16,7 @@
     - 기본 상태 hidden: 일반 방문·메뉴·목차·인쇄에 나오지 않는다.
     - 운영진 공유 링크: vol-01.html?view=kosid2026 로 열었을 때만 배지와 함께 표시된다.
     - 정적 페이지라 접근 제어·암호화는 아니며, URL 을 아는 사람만 여는 가벼운 분리다.
-  · 미끼 게이트 동선: 이메일 1칸 입력 → 스티비 구독 폼(https://page.stibee.com/subscriptions/537057?email=…) → 확인 메일 → PDF 버튼 열림.
+  · PDF 구독 확인 동선: 이메일 1칸 입력 → 스티비 구독 폼(https://page.stibee.com/subscriptions/537057?email=…) → 확인 메일 → PDF 버튼 열림.
   · STIBEE_FORM_URL 은 이 파일 맨 아래 <script> 안 단 한 곳에 있다. 스티비에서 새 구독 폼을 만들면 그 주소만 바꿔 주세요.
     (2026-12-28 확인: 스티비 확인 메일의 /subscriptions/537057/result 링크 → 실제 페이지 HTTP 200 · 온파미디어 구독 폼 · ?email= 자동 입력 확인)
   · 이 페이지는 이메일을 저장·전송하지 않는다. 실제 구독은 스티비 페이지에서만 이뤄진다.
@@ -96,7 +96,7 @@ img{max-width:100%}
 .hstat-n em{font-style:normal;color:#E3C283;font-size:.72em;font-weight:750;margin-left:2px}
 .hstat-l{font-size:12px;color:#B4C4D9;margin-top:5px;line-height:1.45}
 
-/* ── PDF lead-magnet gate (이메일 1칸 → 스티비 구독 → A4 PDF) ── */
+/* ── PDF 다운로드 게이트 (이메일 1칸 → 구독 확인 → A4 PDF) ── */
 .gate{
   display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:26px;align-items:center;
   margin:16px 0 0;padding:22px 24px;border-radius:var(--radius);
@@ -702,7 +702,7 @@ footer.site b{color:var(--muted);font-weight:750}
     <div class="hero-stats" aria-label="이 번호의 검증 숫자">
       <div class="hstat"><div class="hstat-n">22<em>건</em></div><div class="hstat-l">검증 항목<br>특집 1 + TOP 3 + AI 6 + 4축×12</div></div>
       <div class="hstat"><div class="hstat-n">4<em>축</em></div><div class="hstat-l">공간<span class="mdot">·</span>정책<span class="mdot">·</span>로컬<span class="mdot lat">·</span>AI문화<br>큐레이션 축</div></div>
-      <div class="hstat"><div class="hstat-n">30<em>개</em></div><div class="hstat-l">Google Alerts 키워드<br>별첨 목록으로 제공</div></div>
+      <div class="hstat"><div class="hstat-n">30<em>개</em></div><div class="hstat-l">핵심 모니터링 키워드<br>주간 자동 추적 기준</div></div>
       <div class="hstat"><div class="hstat-n">A4<em>3쪽</em></div><div class="hstat-l">PDF 인쇄 최적화<br>단톡방·기관 공유용</div></div>
     </div>
   </header>
@@ -1262,44 +1262,43 @@ footer.site b{color:var(--muted);font-weight:750}
     </div>
   </section>
 
-  <!-- ══════════ LEAD MAGNET GATE (페이지 맨 아래 · A4 PDF 내려받기 1곳) ══════════
-       이메일 1칸 → 스티비 구독 폼(STIBEE_FORM_URL, 실주소) → 확인 메일 → A4 PDF 열림.
-       가짜 제출·저장 없음: 이 페이지는 이메일을 어디에도 저장·전송하지 않는다. 구독은 스티비 페이지에서만 이뤄진다. -->
-  <section class="gate no-print" id="pdf-download" aria-label="주간 PDF 브리프 미끼 게이트">
+  <!-- ══════════ PDF 구독 확인 GATE (페이지 맨 아래 · A4 PDF 내려받기 1곳) ══════════
+       이메일 1칸 → 구독 폼(STIBEE_FORM_URL, 실주소) → 확인 메일 → A4 PDF 열림.
+       가짜 제출·저장 없음: 이 페이지는 이메일을 어디에도 저장·전송하지 않는다. 구독은 구독 폼 페이지에서만 이뤄진다. -->
+  <section class="gate no-print" id="pdf-download" aria-label="주간 PDF 브리프 신청">
     <div class="gate-left">
       <div class="gate-k">WEEKLY BRIEF · A4 3쪽 PDF · 매주 월요일 발행</div>
-      <div class="gate-t"><span class="gate-lock" aria-hidden="true">🔒</span><span>이 브리프는 <b>이메일 1칸</b>을 넣으면 열립니다</span></div>
-      <div class="gate-d">매주 월요일, 단톡방·협회·기관에 바로 공유할 수 있는 A4 3쪽 브리프입니다. <b>공짜로 열어 두지 않습니다.</b> 아래 이메일 칸을 채우면 <b>스티비 구독 폼</b>이 열리고, 구독을 마친 분에게 이번 호 <b>VOL. 01 PDF</b>가 열립니다.</div>
+      <div class="gate-t"><span class="gate-lock" aria-hidden="true">🔒</span><span>이 브리프는 <b>이메일 주소</b>를 남기시면 열립니다</span></div>
+      <div class="gate-d">매주 월요일, 협회·기관·실무팀에 바로 공유할 수 있는 A4 3쪽 리포트입니다. 아래 이메일을 남기시고 구독을 마치시면 이번 호 <b>VOL. 01 PDF</b> 전문을 바로 내려받으실 수 있습니다.</div>
       <div class="gate-flow" aria-hidden="true">
-        <span class="gf on"><i>1</i>이메일 1칸</span><em>→</em>
-        <span class="gf"><i>2</i>스티비 구독</span><em>→</em>
-        <span class="gf"><i>3</i>확인 메일</span><em>→</em>
-        <span class="gf"><i>4</i>PDF 내려받기</span>
+        <span class="gf on"><i>1</i>이메일 입력</span><em>→</em>
+        <span class="gf"><i>2</i>구독 확인</span><em>→</em>
+        <span class="gf"><i>3</i>PDF 받기</span>
       </div>
     </div>
 
     <div class="gate-right" id="lead-gate" data-stibee-form="https://page.stibee.com/subscriptions/537057">
       <form class="gate-form" id="gate-form" novalidate>
-        <label class="gf-label" for="gate-email">이메일 주소 <span>1칸만</span></label>
+        <label class="gf-label" for="gate-email">이메일 주소 <span>필수</span></label>
         <div class="gf-row">
           <input class="gf-input" id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="gate-msg">
           <button class="gf-btn" id="gate-submit" type="submit">구독하고 PDF 열기 →</button>
         </div>
-        <p class="gf-msg" id="gate-msg" role="status" aria-live="polite">이메일을 넣으면 스티비 구독 폼이 새 창에서 열리고, 이메일은 미리 채워집니다.</p>
+        <p class="gf-msg" id="gate-msg" role="status" aria-live="polite">이메일을 입력하시면 구독 확인 창이 열립니다.</p>
       </form>
 
       <div class="gate-done" id="gate-done" hidden>
         <div class="gd-row">
-          <div class="gd-step"><b>Step 2</b><span>스티비 구독 폼에서 <span class="hl">[필수] 개인정보 수집·이용 동의</span> 체크 → <span class="hl">구독 신청하기</span></span></div>
+          <div class="gd-step"><b>Step 2</b><span>구독 확인 창에서 <span class="hl">[필수] 개인정보 수집·이용 동의</span> 체크 → <span class="hl">구독 신청하기</span></span></div>
           <div class="gd-step"><b>Step 3</b><span>받은 메일에서 <span class="hl">[구독 확인하기]</span> 클릭</span></div>
         </div>
         <!-- 배포 후 이 상대경로가 https://<배포주소>/print-preview.pdf 로 자동 해석됩니다 (PDF 내려받기 버튼은 이 한 곳뿐) -->
-        <a class="btn-print" id="gate-pdf" href="../print-preview.pdf" download="공간-정책-ESG-인텔리전스_VOL01_2026-12-28.pdf" type="application/pdf" title="A4 3쪽 PDF 내려받기 (print-preview.pdf)">⬇ A4 PDF 내려받기 (3쪽)</a>
-        <a class="gd-reopen" id="gate-stibee" href="https://page.stibee.com/subscriptions/537057" target="_blank" rel="noopener noreferrer">↗ 스티비 구독 폼 다시 열기</a>
-        <p class="gf-note">스티비 확인까지 마친 뒤 위 버튼을 누르세요. 앱 HTML 뷰어에서는 상대경로 저장이 안 되니, 채팅으로 받은 <b>print-preview.pdf</b>를 열어 주세요.</p>
+        <a class="btn-print" id="gate-pdf" href="../print-preview.pdf" download="공간-정책-ESG-인텔리전스_VOL01_2026-12-28.pdf" type="application/pdf" title="A4 3쪽 PDF 내려받기">⬇ A4 PDF 내려받기 (3쪽)</a>
+        <a class="gd-reopen" id="gate-stibee" href="https://page.stibee.com/subscriptions/537057" target="_blank" rel="noopener noreferrer">↗ 구독 창 다시 열기</a>
+        <p class="gf-note">구독 확인을 마치신 뒤 위 버튼을 눌러 이번 호 PDF를 내려받으세요.</p>
       </div>
-      <p class="gf-src">스티비 구독 폼 연결됨 · <code>page.stibee.com/subscriptions/537057</code> · 이 페이지는 이메일을 저장하지 않습니다</p>
-      <noscript><p class="gf-msg">스크립트를 켤 수 없다면 <a href="https://page.stibee.com/subscriptions/537057" target="_blank" rel="noopener noreferrer">스티비 구독 폼</a>에서 구독한 뒤 <a href="../print-preview.pdf" download>⬇ A4 PDF(3쪽)</a>를 내려받으세요.</p></noscript>
+      <p class="gf-src">이 페이지는 입력하신 이메일을 별도로 저장하지 않습니다.</p>
+      <noscript><p class="gf-msg">스크립트를 켤 수 없다면 <a href="https://page.stibee.com/subscriptions/537057" target="_blank" rel="noopener noreferrer">구독 페이지</a>에서 구독을 마친 뒤 <a href="../print-preview.pdf" download>⬇ A4 PDF(3쪽)</a>를 내려받으세요.</p></noscript>
     </div>
   </section>
 
@@ -1316,7 +1315,7 @@ footer.site b{color:var(--muted);font-weight:750}
 <footer class="sf no-print">
   <div class="sf-in">
     <div class="sf-top">
-      <div class="sf-brand"><b>원혜령</b>공간 · 정책 · 인문 인텔리전스 — 하나의 원천으로 온파뉴스 · 온파사주 · 공간을 채우는 개인 아카이브</div>
+      <div class="sf-brand"><b>원혜령</b>공간 · 정책 · 인문을 기록하고 잇는 원혜령의 아카이브</div>
       <nav class="sf-links" aria-label="바로가기">
         <a href="mailto:whr0216@gmail.com">whr0216@gmail.com</a>
         <a href="https://onpamedia.com/" target="_blank" rel="noopener noreferrer">온파뉴스 ↗</a>
@@ -1329,11 +1328,11 @@ footer.site b{color:var(--muted);font-weight:750}
 </footer>
 
 <script>
-/* ── 미끼 게이트: 이메일 1칸 → 스티비 구독 폼(실주소) → A4 PDF 열림 ──────────────
+/* ── PDF 구독 확인: 이메일 1칸 → 스티비 구독 폼(실주소) → A4 PDF 열림 ──────────────
    · STIBEE_FORM_URL : 온파뉴스 스티비 구독 폼 실주소.
        2026-12-28 Gmail 스티비 '구독을 확인해 주세요' 메일의 /subscriptions/537057/result 링크에서 확인,
        https://page.stibee.com/subscriptions/537057 HTTP 200 · 제목 "일주일에 한 번, 우리 동네 신청 마감" · 온파미디어 로고.
-     이 값을 비우면 게이트는 '스티비 구독 폼 연결 대기' 상태로 잠깁니다(가짜 주소를 넣지 않는다).
+     이 값을 비우면 버튼이 잠기고 '연결 대기' 안내가 뜹니다(가짜 주소를 넣지 않는다).
    · 이 페이지는 이메일을 저장·전송하지 않습니다(가짜 제출 없음). 실제 구독은 스티비 페이지에서만 이뤄집니다.
    · 스티비 구독 폼은 ?email=<주소> 파라미터로 이메일 칸이 미리 채워집니다(Playwright 실측 확인).
    · 백엔드가 없는 정적 페이지라 구독 완료 자체를 자동 검증할 수는 없습니다
@@ -1356,7 +1355,7 @@ footer.site b{color:var(--muted);font-weight:750}
 
   if(!STIBEE_FORM_URL){
     input.disabled = true; submit.disabled = true; submit.style.opacity = '.45';
-    setMsg('스티비 구독 폼 연결 대기 중 — 주소가 연결되면 이메일 1칸으로 PDF가 열립니다.', 'err');
+    setMsg('구독 확인 창을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.', 'err');
     return;
   }
 
@@ -1375,7 +1374,7 @@ footer.site b{color:var(--muted);font-weight:750}
     var url = STIBEE_FORM_URL + '?email=' + encodeURIComponent(email);
     if(reopen) reopen.href = url;
     done.hidden = false;
-    setMsg('스티비 구독 폼이 새 창에서 열렸습니다 — <b>이메일은 미리 채워져 있어요.</b> 새 창이 안 보이면 <a href="' + url + '" target="_blank" rel="noopener noreferrer">스티비 구독 폼 열기 ↗</a>', 'ok');
+    setMsg('구독 확인 창이 새 창에서 열렸습니다 — <b>이메일은 미리 채워져 있습니다.</b> 구독 확인을 마치신 뒤 아래 버튼으로 PDF를 내려받으세요. 새 창이 안 보이면 <a href="' + url + '" target="_blank" rel="noopener noreferrer">구독 창 열기 ↗</a>', 'ok');
     try { window.open(url, '_blank', 'noopener'); } catch(err){}
     done.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
@@ -1384,7 +1383,7 @@ footer.site b{color:var(--muted);font-weight:750}
     if(input.classList.contains('bad') && EMAIL_RE.test((input.value || '').trim())){
       input.classList.remove('bad');
       input.removeAttribute('aria-invalid');
-      setMsg('이메일을 넣으면 스티비 구독 폼이 새 창에서 열리고, 이메일은 미리 채워집니다.', '');
+      setMsg('이메일을 입력하시면 구독 확인 창이 열립니다.', '');
     }
   });
 })();
