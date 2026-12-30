@@ -12,10 +12,6 @@
   · 사이트 루트(brief-site/)의 print-preview.pdf 를 ../print-preview.pdf 로 참조한다.
     (배포 시 intelligence/ 와 같은 사이트 안에 print-preview.pdf 가 함께 있어야 한다.)
   · 상단 6메뉴 GNB·공통 푸터 스타일은 ../assets/site.css 에서 온다.
-  · KOSID 운영진 제안 구역(#kosid)은 이 파일 안 '샵인샵' 구조다.
-    - 기본 상태 hidden: 일반 방문·메뉴·목차·인쇄에 나오지 않는다.
-    - 운영진 공유 링크: vol-01.html?view=kosid2026 로 열었을 때만 배지와 함께 표시된다.
-    - 정적 페이지라 접근 제어·암호화는 아니며, URL 을 아는 사람만 여는 가벼운 분리다.
   · PDF 구독 확인 동선: 이메일 1칸 입력 → 스티비 구독 폼(https://page.stibee.com/subscriptions/537057?email=…) → 확인 메일 → PDF 버튼 열림.
   · STIBEE_FORM_URL 은 이 파일 맨 아래 <script> 안 단 한 곳에 있다. 스티비에서 새 구독 폼을 만들면 그 주소만 바꿔 주세요.
     (2026-12-28 확인: 스티비 확인 메일의 /subscriptions/537057/result 링크 → 실제 페이지 HTTP 200 · 온파미디어 구독 폼 · ?email= 자동 입력 확인)
@@ -345,33 +341,6 @@ footer.site b{color:var(--muted);font-weight:750}
 .vp-src a{color:#DCE4F0;text-decoration:none;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;font-size:11.5px}
 .vp-src a:hover{background:rgba(255,255,255,.1)}
 
-/* ── KOSID 제안 ── */
-.kosid{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:30px 32px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.kosid::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#1F6B45,var(--gold))}
-.kosid-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.kosid-badge{display:inline-flex;align-items:center;background:#1F6B45;color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
-.kosid-lead{font-size:14.5px;color:#334155;margin:10px 0 16px;max-width:900px}
-.kosid-lead b{color:var(--navy);font-weight:750}
-.kosid-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.kbox{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
-.kbox h3{margin:0 0 10px;font-size:15.5px;font-weight:850;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.kbox h3 em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-dark);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
-.kolist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.kolist li{display:flex;gap:10px;background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
-.ko-n{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.kolist.steps .ko-n{background:#1F6B45}
-.kolist b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;margin-bottom:2px}
-.kolist span.x{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
-.kosid-foot{margin-top:14px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:9px 13px;font-size:12.5px;color:#5E4920;font-weight:650}
-
-
-/* ── KOSID 운영진 제안 · 샵인샵 전용 (기본 hidden, ?view=kosid2026) ── */
-#kosid[hidden]{display:none !important}
-.kosid-private-bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;background:var(--navy);color:#fff;border-radius:12px;font-size:12.5px;line-height:1.5}
-.kosid-private-bar .ks-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gold);color:var(--navy);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:850;white-space:nowrap}
-.kosid-private-bar .ks-note{color:#C6D3E5}
-.kosid-private-bar .ks-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:rgba(255,255,255,.14);border-radius:4px;padding:1px 5px;color:#fff}
-
 /* ── 고정 코너: 공간·건축 × AI ── */
 .aicorner{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 32px 26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .aicorner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--purple),var(--gold))}
@@ -414,7 +383,6 @@ footer.site b{color:var(--muted);font-weight:750}
   .cards{grid-template-columns:1fr 1fr}
   .item:last-child{grid-column:1/-1}
   .checkpoints.three{grid-template-columns:1fr}
-  .kosid-grid{grid-template-columns:1fr}
   .aic-tips{grid-template-columns:1fr}
 }
 @media (max-width:720px){
@@ -447,7 +415,6 @@ footer.site b{color:var(--muted);font-weight:750}
   .checkpoints{grid-template-columns:1fr}
   .viewpoint{padding:24px 20px 22px;border-radius:18px}
   .vp-body p{font-size:14.5px}
-  .kosid{padding:22px 18px 20px;border-radius:18px}
   .aicorner{padding:22px 18px 20px;border-radius:18px}
   .ba-table{display:block;border:0;border-radius:0;font-size:13px}
   .ba-table thead{display:none}
@@ -563,24 +530,6 @@ footer.site b{color:var(--muted);font-weight:750}
   .vp-foot{margin-top:.7mm;padding-top:.5mm;font-size:4.3pt;gap:.4mm .8mm}
   .vp-src a{font-size:4.3pt;padding:.2mm .8mm}
 
-  /* ── kosid (print) ── */
-  .kosid{margin-top:0;border-radius:1.5mm;padding:1.5mm 2.2mm 1.2mm;box-shadow:none;border:.25mm solid #E2E7EF}
-  .kosid::before{width:.9mm}
-  .kosid-badge{font-size:5.2pt;padding:.5mm 1.6mm}
-  .kosid .sp-date{font-size:4.6pt}
-  .kosid .sec-title{font-size:8.2pt;margin:.4mm 0 .2mm}
-  .kosid-lead{font-size:5pt;margin:.3mm 0 .5mm}
-  .kosid-grid{gap:.9mm}
-  .kbox{padding:.9mm 1.1mm .8mm;border-radius:.9mm}
-  .kbox h3{font-size:5.5pt;margin-bottom:.4mm;gap:.6mm}
-  .kbox h3 em{font-size:4pt;padding:.15mm .6mm}
-  .kolist{gap:.4mm}
-  .kolist li{padding:.35mm .55mm;border-radius:.6mm;gap:.55mm}
-  .ko-n{width:2.4mm;height:2.4mm;border-radius:.6mm;font-size:4pt}
-  .kolist b{font-size:5pt;margin-bottom:.1mm}
-  .kolist span.x{font-size:4.5pt;line-height:1.27}
-  .kosid-foot{margin-top:.6mm;padding:.5mm .8mm;border-radius:.7mm;font-size:4.4pt}
-
   /* ── AI corner (print) ── */
   .aicorner{margin-top:1.6mm;border-radius:1.5mm;padding:1.5mm 2.2mm 1.2mm;box-shadow:none;border:.25mm solid #E2E7EF}
   .aicorner::before{width:.9mm}
@@ -597,8 +546,6 @@ footer.site b{color:var(--muted);font-weight:750}
   .tip .t-k{font-size:4pt}
   .tip b{font-size:5pt;margin:.1mm 0 .1mm}
   .tip p{font-size:4.45pt;line-height:1.24}
-
-  #kosid{break-before:page;page-break-before:always;margin-top:0}
 
   .sec{margin-top:1.8mm}
   .top3{margin-top:.8mm;break-before:auto;page-break-before:auto}
@@ -874,43 +821,6 @@ footer.site b{color:var(--muted);font-weight:750}
         <a href="https://kbthink.com/news-list/view.html?newsId=20261224085601175" target="_blank" rel="noopener noreferrer">외환시장 우려 · 연합인포맥스(2026.12.24) ↗</a>
         <a href="https://en.wikipedia.org/wiki/Amtrak_Northeast_Corridor" target="_blank" rel="noopener noreferrer">워싱턴–뉴욕 362km · 아셀라 약 3시간 ↗</a>
       </span>
-    </div>
-  </section>
-
-  <!-- ══════════ KOSID 운영진 제안 · 샵인샵(Shop-in-Shop) — 기본 hidden, ?view=kosid2026 에서만 표시. 메뉴·목차·일반 검색 비노출 ══════════ -->
-  <section class="kosid" id="kosid" aria-labelledby="kosid-title" hidden aria-hidden="true">
-    <div class="kosid-private-bar" role="note"><span class="ks-badge">🔒 비공개 · KOSID 운영진 공유용</span><span class="ks-note">이 구역은 운영진 공유 링크(<code>?view=kosid2026</code>)로 열었을 때만 표시됩니다. 메뉴·목차·일반 방문 화면에는 나오지 않습니다.</span></div>
-    <div class="kosid-head">
-      <span class="kosid-badge">제안 · KOSID</span>
-      <span class="sp-date">사단법인 한국실내건축가협회 · 1979년 창립 · 국토교통부 산하 사단법인</span>
-    </div>
-    <h2 class="sec-title" id="kosid-title">코시드(한국실내건축가협회) 공동 대응 제안 — 회원 의견 취합에서 정부 전달까지</h2>
-    <p class="kosid-lead">지방이전은 회원사의 일감과 기준에 직결됩니다. 설계·시공·기획·교수 등 회원의 의견을 한데 모아 정부와 발주기관에 전달할 창구를 지금 만들어 두자는 제안입니다. <b>※ 협회 공식 입장이 아닌 발행인의 실무 제안안입니다.</b></p>
-    <div class="kosid-grid">
-      <div class="kbox">
-        <h3><em>STEP 1</em> 회원 의견 — 무엇을 취합할까</h3>
-        <ol class="kolist">
-          <li><span class="ko-n">1</span><div><b>설계·시공 기준</b><span class="x">임차 청사 실내건축 기준(내부마감·내화·친환경·장애인 편의·사인물)과 공공 발주 시 실내건축 분리발주·공동도급·실적 인정 기준.</span></div></li>
-          <li><span class="ko-n">2</span><div><b>지역 배분</b><span class="x">13개 시·도별 회원사 실적·인력 현황을 조사해 지역업체 참여비율·지역인재 우대 기준에 반영. 배치표의 지역별 ‘이전 기관 수’가 곧 지역 수요 지도입니다.</span></div></li>
-          <li><span class="ko-n">3</span><div><b>임차 리모델링 발주 구조</b><span class="x">‘임차 이전 우선’의 현실 — 임대차 계약서상 리모델링 주체(임대인/임차기관), 정부 지원(리모델링비·이사비)의 범위, 소규모 기관 공동청사 조성 방식.</span></div></li>
-          <li><span class="ko-n">4</span><div><b>대가 기준·표준</b><span class="x">실내건축 설계·감리·시공 대가 기준(실내건축가 설계업무 보수기준의 기술료: 직접인건비+제경비 합계의 20~40%)의 공공 적용과 BIM·디지털 건설기준 연계.</span></div></li>
-        </ol>
-      </div>
-      <div class="kbox">
-        <h3><em>STEP 2</em> 목소리를 내는 방법 — 4단계 실행</h3>
-        <ol class="kolist steps">
-          <li><span class="ko-n">1</span><div><b>2주 안에 의견 수집</b><span class="x">사무국·실내건축 정책위원회가 회원 설문(단톡방·이메일)로 4개 의제 의견을 받아 분과별 의견서 초안을 만듭니다.</span></div></li>
-          <li><span class="ko-n">2</span><div><b>정부·발주기관에 공문·의견서 제출</b><span class="x">국토교통부·지방시대위원회·기획재정부·조달청에 제출. 2027년 상반기 기관별 이전계획 심의 전에 창구를 여는 것이 핵심입니다.</span></div></li>
-          <li><span class="ko-n">3</span><div><b>국회·지자체와 소통</b><span class="x">국회 국토교통위원회·지역구 의원실에 자료를 보내고 간담회를 엽니다. 13개 시·도와 혁신도시 공공기관에는 회원사 설명회·업무협약으로 접촉합니다.</span></div></li>
-          <li><span class="ko-n">4</span><div><b>입찰·입법예고 계속 감시</b><span class="x">나라장터·LH·지자체 입찰공고와 입법예고를 모니터링해 회원사에 알리고, 의견 제출 시점에 맞춰 대응합니다.</span></div></li>
-        </ol>
-      </div>
-    </div>
-    <div class="kosid-foot">회원사 준비물 · 최근 5년 실적표 / 보유 인력·자격(실내디자이너 등) / 지역 사업 경험 / 협회 의견 제출 담당자 지정</div>
-    <div class="sources">
-      <b>참고</b>
-      <a class="src-link" href="https://kosid.or.kr/" target="_blank" rel="noopener noreferrer">(사)한국실내건축가협회 <span class="arr">↗</span></a>
-      <a class="src-link" href="https://www.businesskorea.co.kr/news/articleView.html?idxno=271312" target="_blank" rel="noopener noreferrer">실내디자이너 국가공인 민간자격·기술료 기준(2026.6) <span class="arr">↗</span></a>
     </div>
   </section>
 
@@ -1401,35 +1311,6 @@ footer.site b{color:var(--muted);font-weight:750}
       setMsg('이메일을 입력하시면 구독 확인 창이 열립니다.', '');
     }
   });
-})();
-</script>
-
-<script>
-/* ── 샵인샵(Shop-in-Shop): KOSID 운영진 제안 구역은 ?view=kosid2026 일 때만 연다 ──
-   · 일반 방문(파라미터 없음): #kosid 는 hidden 상태로 남아 화면·목차·인쇄에 나오지 않는다.
-   · 운영진 공유 링크: vol-01.html?view=kosid2026 → 구역을 열고, 이 문서가 검색엔진에
-     수집되지 않도록 robots 메타(noindex,nofollow)를 머리에 덧붙인다.
-   · 정적 페이지라 접근 제어·암호화는 아니다 — URL 을 아는 사람만 여는 가벼운 분리. */
-(function(){
-  var sec = document.getElementById('kosid');
-  if(!sec) return;
-  var shared = false;
-  try { shared = new URLSearchParams(location.search).get('view') === 'kosid2026'; } catch(e) {}
-  if(shared){
-    sec.hidden = false;
-    sec.removeAttribute('aria-hidden');
-    if(!document.querySelector('meta[name="robots"][data-kosid-shared]')){
-      var m = document.createElement('meta');
-      m.setAttribute('name','robots');
-      m.setAttribute('content','noindex,nofollow');
-      m.setAttribute('data-kosid-shared','1');
-      document.head.appendChild(m);
-    }
-    document.documentElement.setAttribute('data-view','kosid2026');
-  } else {
-    sec.hidden = true;
-    sec.setAttribute('aria-hidden','true');
-  }
 })();
 </script>
 </body>
